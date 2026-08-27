@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pharma-stock-system
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pharma_stock_db}?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+  # Optional external identity provider for OAuth2 login. Leave the
+  # registration block absent/commented to run with JWT-only auth (default).
+  # security:
+  #   oauth2:
+  #     client:
+  #       registration:
+  #         okta:
+  #           client-id: ${OAUTH2_CLIENT_ID:}
+  #           client-secret: ${OAUTH2_CLIENT_SECRET:}
+  #           scope: openid,profile,email
+  #       provider:
+  #         okta:
+  #           issuer-uri: ${OAUTH2_ISSUER_URI:}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-key-in-production-min-32-bytes}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+
+logging:
+  level:
+    com.klh.pharma: INFO
+    org.springframework.kafka: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
